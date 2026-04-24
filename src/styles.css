@@ -1,20 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-    body { 
-      background: radial-gradient(1200px 800px at 10% -10%, rgba(34,211,238,.15), transparent 60%),
-                  radial-gradient(1000px 700px at 110% 10%, rgba(244,114,182,.12), transparent 60%),
-                  #0b1020;
-    }
-    .glass {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-    }
-    .divider-grad { height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.25), transparent); }
-    .hero-gradient { background: radial-gradient(800px 400px at 30% 0%, rgba(34,211,238,.18), transparent 60%), radial-gradient(800px 400px at 80% 0%, rgba(244,114,182,.16), transparent 60%); }
-    .card-hover { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
-    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 10px 40px rgba(34,211,238,.15); border-color: rgba(34,211,238,.35); }
-    .dot { box-shadow: 0 0 0 4px rgba(34,211,238,.15); }
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body { 
+    @apply bg-background text-secondary font-sans antialiased;
+    /* Deep geometric subtle grid background */
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(0, 229, 255, 0.03), transparent 25%),
+      radial-gradient(circle at 85% 30%, rgba(0, 85, 255, 0.03), transparent 25%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-primary font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-surfaceLight/40 backdrop-blur-md border border-white/5;
+  }
+  .bento-card {
+    @apply bg-surfaceLight/30 backdrop-blur-xl border border-white/[0.08] rounded-2xl transition-all duration-300;
+  }
+  .bento-card:hover {
+    @apply border-white/[0.15] shadow-glow transform -translate-y-1;
+  }
+  .tech-pill {
+    @apply px-3 py-1 text-xs font-mono rounded-full bg-white/5 border border-white/10 text-slate-300 transition-colors duration-200;
+  }
+  .tech-pill:hover {
+    @apply border-accent/40 text-accent bg-accent/5;
+  }
+  .cta-primary {
+    @apply inline-flex items-center gap-2 rounded-xl bg-primary text-background font-medium px-5 py-2.5 text-sm transition-all duration-300 shadow-[0_0_20px_rgba(255,255,255,0.1)];
+  }
+  .cta-primary:hover {
+    @apply bg-white shadow-[0_0_30px_rgba(255,255,255,0.3)] scale-[1.02];
+  }
+  .cta-secondary {
+    @apply inline-flex items-center gap-2 rounded-xl bg-white/5 border border-white/10 text-primary px-5 py-2.5 text-sm transition-all duration-300 hover:bg-white/10 hover:border-white/20;
+  }
+}
+
+.divider-grad { 
+  height: 1px; 
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.1), transparent); 
+}
+
+.dot { 
+  box-shadow: 0 0 0 4px rgba(0,229,255,.1); 
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-background;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-surfaceLight rounded-full border border-white/10;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-white/20;
+}
