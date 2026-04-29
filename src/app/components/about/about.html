@@ -1,29 +1,41 @@
 <section
-  class="hero-gradient mt-10 md:mt-14 grid md:grid-cols-[auto_1fr] gap-8 md:gap-12 items-center glass rounded-3xl p-6 md:p-10 shadow-glow"
+  class="relative mt-12 md:mt-24 grid md:grid-cols-[auto_1fr] gap-8 md:gap-14 items-center p-6 md:p-12 bento-card overflow-hidden"
   data-aos="fade-up">
-  <img src="assets/images/pfp.jpg" alt="Profile picture"
-    class="w-36 h-36 md:w-48 md:h-48 rounded-full ring-4 ring-cyan-400/30 shadow-xl object-cover" />
-  <div>
-    <h1 class="text-3xl md:text-5xl font-semibold leading-tight">León Prieto</h1>
-    <p class="mt-2 text-cyan-300/90 font-medium">Software Engineer | MSc in Artificial Intelligence & Aerospace
-      Engineering</p>
-    <p class="mt-4 text-slate-300">
-      <strong> Hi! I'm a software developer with an aerospace background, now fully focused on building modern
-        applications and learning new, state-of-the-art technologies. </strong><br>
-      I started in aerospace engineering (BSc + MSc), then transitioned into software — a move that felt right, and
-      where I’ve really found my place. These days I enjoy working with Java, Spring, Linux, and anything that mixes
-      clean design with real-world impact.
+  
+  <!-- Subtle background glow -->
+  <div class="absolute -top-24 -right-24 w-64 h-64 bg-accent/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+  <div class="relative group">
+    <!-- Image with premium border and subtle hover effect -->
+    <div class="absolute -inset-1 bg-gradient-to-tr from-accent/30 to-transparent rounded-full blur opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+    <img src="assets/images/pfp.jpg" alt="Profile picture"
+      class="relative w-36 h-36 md:w-48 md:h-48 rounded-full border border-white/10 shadow-2xl object-cover" />
+  </div>
+
+  <div class="relative z-10">
+    <div class="inline-flex items-center gap-2 px-3 py-1 mb-4 rounded-full bg-surface border border-white/5 text-[10px] uppercase tracking-widest text-secondary font-mono">
+      <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
+      Sys.Status: Online
+    </div>
+
+    <h1 class="text-3xl md:text-5xl font-semibold leading-tight tracking-tight text-primary">León Prieto</h1>
+    <p class="mt-3 text-accent font-mono text-sm">Software Engineer | MSc in Artificial Intelligence & Aerospace Engineering</p>
+    
+    <p class="mt-5 text-secondary leading-relaxed">
+      <strong class="text-primary font-medium">Hi! I'm a software developer with an aerospace background, now fully focused on building modern applications and learning new, state-of-the-art technologies.</strong><br><br>
+      I started in aerospace engineering (BSc + MSc), then transitioned into software — a move that felt right, and where I’ve really found my place. These days I enjoy working with Java, Spring, Linux, and anything that mixes clean design with real-world impact.
       <br><br>
       Thanks for visiting — feel free to look around or say hello!
     </p>
-    <div class="mt-5 flex flex-wrap gap-3">
-      <a href="#projects"
-        class="inline-flex items-center gap-2 rounded-xl bg-cyan-500/15 border border-cyan-400/40 px-4 py-2 text-sm hover:bg-cyan-500/25 card-hover">
+
+    <div class="mt-8 flex flex-wrap gap-4">
+      <a href="#projects" class="cta-primary">
         View Projects
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
       </a>
-      <a href="#contact"
-        class="inline-flex items-center gap-2 rounded-xl bg-white/5 border border-white/15 px-4 py-2 text-sm hover:bg-white/10 card-hover">Contact
-        Me</a>
+      <a href="#contact" class="cta-secondary">
+        Contact Me
+      </a>
     </div>
   </div>
 </section>

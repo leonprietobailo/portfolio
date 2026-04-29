@@ -1,23 +1,55 @@
-<div class="relative mb-8 md:mb-10">
-  @if (item.period.endsWith("Present")) {
-  <span class="absolute -left-[7px] md:-left-[6px] top-1 w-3 h-3 rounded-full bg-cyan-400 dot"></span>
-  }
-  <div class="glass border border-white/10 rounded-2xl p-4 md:p-5">
-    <div class="flex items-center justify-between">
-      <h3 class="font-medium">{{item.title}}</h3>
-      <span class="text-xs text-slate-400">{{item.period}}</span>
+<div class="relative group z-0" [ngClass]="{'is-active': isActive}">
+  <!-- Status dot/indicator -->
+  <div class="absolute -left-[30px] md:-left-[34px] top-1.5 flex items-center justify-center w-5 h-5 rounded-full transition-all duration-700 z-10"
+       [ngClass]="{
+         'bg-background border': !isActive,
+         'border-white/10': !isActive && !item.period.endsWith('Present'),
+         'border-accent/50': isActive || item.period.endsWith('Present'),
+         'bg-accent/10 shadow-glow': isActive
+       }">
+    @if (item.period.endsWith("Present")) {
+      <span class="w-2 h-2 rounded-full bg-accent shadow-[0_0_8px_rgba(0,229,255,0.8)] animate-pulse"></span>
+    } @else {
+      <span class="w-1.5 h-1.5 rounded-full transition-colors duration-500"
+            [ngClass]="{
+              'bg-white/20': !isActive,
+              'bg-accent shadow-[0_0_8px_rgba(0,229,255,0.8)]': isActive
+            }"></span>
+    }
+  </div>
+
+  <div class="bento-card p-5 md:p-6 ml-2 md:ml-0 transition-all duration-500 border hover:scale-[1.01] hover:shadow-[0_0_25px_rgba(0,229,255,0.12)] hover:z-20"
+       [ngClass]="{
+         'border-white/[0.04] bg-surfaceLight/20 opacity-80': !isActive,
+         'border-accent/30 bg-surfaceLight/40 -translate-y-1 opacity-100 shadow-glow': isActive
+       }">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-2">
+      <h3 class="font-semibold text-lg transition-all duration-500"
+          [ngClass]="{'text-white/80': !isActive, 'text-accent drop-shadow-[0_0_8px_rgba(0,229,255,0.6)]': isActive}">{{item.title}}</h3>
+      <span class="font-mono text-[11px] uppercase tracking-wider px-2 py-1 rounded border shrink-0 transition-colors duration-500"
+            [ngClass]="{
+              'bg-white/5 border-white/5 text-secondary': !isActive,
+              'bg-accent/10 border-accent/30 text-accent drop-shadow-[0_0_5px_rgba(0,229,255,0.4)]': isActive
+            }">{{item.period}}</span>
     </div>
+    
     @if (item.subtitle) {
-    <h4 class="font-thin">{{item.subtitle}}</h4>
+      <h4 class="font-medium text-sm mb-3 transition-colors duration-500"
+          [ngClass]="{'text-secondary': !isActive, 'text-white': isActive}">{{item.subtitle}}</h4>
     }
+    
     @if (item.description) {
-    <p class="mt-2 text-sm text-slate-300">{{item.description}}</p>
+      <p class="text-sm leading-relaxed transition-colors duration-500"
+         [ngClass]="{'text-secondary/70': !isActive, 'text-slate-200': isActive}">{{item.description}}</p>
     }
-    @if (item.bullets) {}
-    <ul class="mt-3 list-disc list-inside text-sm text-slate-300/90 space-y-1">
-      @for (bullet of item.bullets; track $index) {
-      <li>{{bullet}}</li>
-      }
-    </ul>
+    
+    @if (item.bullets) {
+      <ul class="mt-4 list-disc list-inside text-sm space-y-2 transition-colors duration-500 marker:text-white/20"
+          [ngClass]="{'text-secondary/60': !isActive, 'text-slate-300': isActive}">
+        @for (bullet of item.bullets; track $index) {
+          <li class="pl-1">{{bullet}}</li>
+        }
+      </ul>
+    }
   </div>
 </div>
