@@ -1,98 +1,183 @@
-<section id="projects" class="mt-24 md:mt-32 scroll-mt-24" data-aos="fade-up" data-aos-delay="150">
+<section
+  id="projects"
+  class="mt-24 md:mt-32 scroll-mt-24"
+  data-aos="fade-up"
+  data-aos-delay="150"
+>
   <div class="flex items-center justify-between flex-wrap gap-3 mb-8 px-2">
     <div>
-      <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-primary">Mission Logs</h2>
-      <p class="mt-1 text-sm text-secondary">A selection of software architecture & engineering projects</p>
+      <h2
+        class="text-2xl md:text-3xl font-semibold tracking-tight text-primary"
+      >
+        Projects
+      </h2>
+      <p class="mt-1 text-sm text-secondary">
+        A selection of software architecture & engineering projects
+      </p>
     </div>
   </div>
 
-  <div class="grid sm:grid-cols-2 lg:grid-cols-2 gap-6">
-
+  <div class="grid sm:grid-cols-1 lg:grid-cols-1 gap-6">
     @for (project of projects; track project.id) {
-    <article class="bento-card group flex flex-col overflow-hidden relative cursor-pointer" (click)="openModal(project)">
-      <!-- Glow Effect on Hover -->
-      <div class="absolute inset-0 bg-gradient-to-b from-transparent to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
-      
-      <div class="h-48 bg-surface overflow-hidden relative border-b border-white/5 flex">
-        <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500 z-10 pointer-events-none"></div>
-        @for (img of project.images; track img) {
-          <img [src]="img" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out flex-1 min-w-0">
-        }
-      </div>
+      <article
+        class="bento-card group flex flex-col overflow-hidden relative cursor-pointer"
+        (click)="openModal(project)"
+      >
+        <!-- Glow Effect on Hover -->
+        <div
+          class="absolute inset-0 bg-gradient-to-b from-transparent to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+        ></div>
 
-      <div class="p-6 flex-1 flex flex-col relative z-20">
-        <div class="flex items-center justify-between mb-2">
-          <h3 class="text-lg font-medium text-primary">{{project.title}}</h3>
-          <span class="w-2 h-2 rounded-full bg-accent shadow-[0_0_8px_rgba(0,229,255,0.8)] opacity-0 group-hover:opacity-100 transition-opacity"></span>
-        </div>
-        <p class="mt-2 text-sm text-secondary leading-relaxed flex-1">
-          {{project.shortDescription}}
-        </p>
-        <div class="mt-6 flex flex-wrap gap-2">
-          @for (tag of project.tags | slice:0:3; track tag) {
-            <span class="tech-pill">{{tag}}</span>
-          }
-          @if (project.tags.length > 3) {
-            <span class="tech-pill">+{{project.tags.length - 3}}</span>
+        <div
+          class="h-48 bg-surface overflow-hidden relative border-b border-white/5 flex"
+        >
+          <div
+            class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500 z-10 pointer-events-none"
+          ></div>
+          @for (img of project.images; track img) {
+            <img
+              [src]="img"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out flex-1 min-w-0"
+            />
           }
         </div>
-        <div class="mt-6 pt-4 border-t border-white/5 text-xs font-mono text-accent flex items-center gap-2 group-hover:translate-x-1 transition-transform">
-          View Details <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+
+        <div class="p-6 flex-1 flex flex-col relative z-20">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-lg font-medium text-primary">
+              {{ project.title }}
+            </h3>
+            <span
+              class="w-2 h-2 rounded-full bg-accent shadow-[0_0_8px_rgba(0,229,255,0.8)] opacity-0 group-hover:opacity-100 transition-opacity"
+            ></span>
+          </div>
+          <p class="mt-2 text-sm text-secondary leading-relaxed flex-1">
+            {{ project.shortDescription }}
+          </p>
+          <div class="mt-6 flex flex-wrap gap-2">
+            @for (tag of project.tags | slice: 0 : 3; track tag) {
+              <span class="tech-pill">{{ tag }}</span>
+            }
+            @if (project.tags.length > 3) {
+              <span class="tech-pill">+{{ project.tags.length - 3 }}</span>
+            }
+          </div>
+          <div
+            class="mt-6 pt-4 border-t border-white/5 text-xs font-mono text-accent flex items-center gap-2 group-hover:translate-x-1 transition-transform"
+          >
+            View Details
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M17 8l4 4m0 0l-4 4m4-4H3"
+              ></path>
+            </svg>
+          </div>
         </div>
-      </div>
-    </article>
+      </article>
     }
-
   </div>
 </section>
 
 <!-- Project Modal -->
 @if (selectedProject) {
-<div class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" (click)="closeModal()">
-  <!-- Backdrop -->
-  <div class="absolute inset-0 bg-background/80 backdrop-blur-sm transition-opacity duration-300"></div>
+  <div
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+    (click)="closeModal()"
+  >
+    <!-- Backdrop -->
+    <div
+      class="absolute inset-0 bg-background/80 backdrop-blur-sm transition-opacity duration-300"
+    ></div>
 
-  <!-- Modal Panel -->
-  <div class="relative w-full max-w-3xl bg-surfaceLight border border-white/10 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]" (click)="$event.stopPropagation()">
-    
-    <!-- Header/Images -->
-    <div class="h-48 sm:h-64 bg-surface flex relative border-b border-white/5 shrink-0">
-      <button (click)="closeModal()" class="absolute top-4 right-4 z-20 p-2 rounded-full bg-black/50 text-white/70 hover:text-white hover:bg-black/80 backdrop-blur-md transition-all">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-      </button>
-      @for (img of selectedProject.images; track img) {
-        <img [src]="img" class="w-full h-full object-cover flex-1 min-w-0">
-      }
-    </div>
-
-    <!-- Content -->
-    <div class="p-6 sm:p-8 overflow-y-auto custom-scrollbar">
-      <div class="flex items-center gap-3 mb-4">
-        <span class="w-2 h-2 rounded-full bg-accent shadow-[0_0_8px_rgba(0,229,255,0.8)]"></span>
-        <h3 class="text-2xl font-semibold text-primary">{{selectedProject.title}}</h3>
+    <!-- Modal Panel -->
+    <div
+      class="relative w-full max-w-3xl bg-surfaceLight border border-white/10 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+      (click)="$event.stopPropagation()"
+    >
+      <!-- Header/Images -->
+      <div
+        class="h-48 sm:h-64 bg-surface flex relative border-b border-white/5 shrink-0"
+      >
+        <button
+          (click)="closeModal()"
+          class="absolute top-4 right-4 z-20 p-2 rounded-full bg-black/50 text-white/70 hover:text-white hover:bg-black/80 backdrop-blur-md transition-all"
+        >
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            ></path>
+          </svg>
+        </button>
+        @for (img of selectedProject.images; track img) {
+          <img [src]="img" class="w-full h-full object-cover flex-1 min-w-0" />
+        }
       </div>
-      
-      <p class="text-sm text-secondary leading-relaxed mb-8">
-        {{selectedProject.fullDescription}}
-      </p>
 
-      <div class="mb-8">
-        <h4 class="text-xs font-mono text-secondary uppercase tracking-widest mb-3">Technologies</h4>
-        <div class="flex flex-wrap gap-2">
-          @for (tag of selectedProject.tags; track tag) {
-            <span class="tech-pill">{{tag}}</span>
+      <!-- Content -->
+      <div class="p-6 sm:p-8 overflow-y-auto custom-scrollbar">
+        <div class="flex items-center gap-3 mb-4">
+          <span
+            class="w-2 h-2 rounded-full bg-accent shadow-[0_0_8px_rgba(0,229,255,0.8)]"
+          ></span>
+          <h3 class="text-2xl font-semibold text-primary">
+            {{ selectedProject.title }}
+          </h3>
+        </div>
+
+        <p class="text-sm text-secondary leading-relaxed mb-8">
+          {{ selectedProject.fullDescription }}
+        </p>
+
+        <div class="mb-8">
+          <h4
+            class="text-xs font-mono text-secondary uppercase tracking-widest mb-3"
+          >
+            Technologies
+          </h4>
+          <div class="flex flex-wrap gap-2">
+            @for (tag of selectedProject.tags; track tag) {
+              <span class="tech-pill">{{ tag }}</span>
+            }
+          </div>
+        </div>
+
+        <div class="border-t border-white/5 pt-6 flex flex-wrap gap-4">
+          @for (link of selectedProject.links; track link.url) {
+            <a [href]="link.url" target="_blank" class="cta-secondary">
+              {{ link.label }}
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                ></path>
+              </svg>
+            </a>
           }
         </div>
       </div>
-
-      <div class="border-t border-white/5 pt-6 flex flex-wrap gap-4">
-        @for (link of selectedProject.links; track link.url) {
-          <a [href]="link.url" target="_blank" class="cta-secondary">
-            {{link.label}} <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-          </a>
-        }
-      </div>
     </div>
   </div>
-</div>
 }
